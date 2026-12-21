@@ -75,8 +75,10 @@ h3 { margin: 1.7rem 0 .25rem; }
   }
 }
 @media screen and (min-width: 961px) {
+  .wrapper { max-width: calc(100% - 32px); }
+  section { max-width: calc(100% - 288px); }
   header::after {
-    width: min(332px, calc(100vw - 692px), calc((100vh - 515px) * 1.45));
+    width: min(332px, calc(100vw - 730px), calc((100vh - 515px) * 1.45));
     margin: clamp(0px, 5vh - 33px, 28px) 0 0;
     position: relative;
     left: 50%;
