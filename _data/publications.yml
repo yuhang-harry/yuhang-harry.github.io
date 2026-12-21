@@ -40,6 +40,15 @@ main:
     code: https://github.com/RichardDuan-shandong/GEM3D
     image: ./assets/img/gem3d.webp
 
+  - title: "Liber-0: Emergent Zero-Shot Capabilities in Multi-Step Manipulation from 2.2 Million-Hour Human Experience"
+    acronym: Liber-0
+    role: Research blog
+    venue: "2026"
+    authors: Liberai Team
+    summary: "Liber-0 learns from human videos and hand movements recorded with sensor gloves. The team shows how a robot can use these skills to complete multi-step tasks without robot demonstrations of those specific tasks."
+    blog: https://www.liberai.com/blog/liber0/
+    image: ./assets/img/liber0.jpg
+
   - title: "Point What You Mean: Visually Grounded Instruction Policy"
     acronym: Point-VLA
     role: First author
