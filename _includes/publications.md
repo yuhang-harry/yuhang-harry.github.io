@@ -8,9 +8,9 @@
 </div>
 </div>
 <div class="publications">
-<ol class="bibliography">
+<ol class="bibliography" id="publication-list">
 {% for paper in site.data.publications.main %}
-<li class="pub-row{% if paper.selected %} is-selected{% endif %}">
+<li class="pub-row{% if paper.selected %} is-selected{% endif %}{% if paper.pin_in_selected %} is-pinned{% endif %}">
 <a class="paper-figure" href="{{ paper.blog | default: paper.page | default: paper.pdf }}" aria-label="{{ paper.title | escape }}{% if paper.blog %} — blog{% else %} — figure and project{% endif %}">
 <img src="{{ paper.image }}" class="teaser" alt="{{ paper.acronym }} overview figure" loading="lazy">
 </a>
@@ -32,3 +32,20 @@
 {% endfor %}
 </ol>
 </div>
+<script>
+(() => {
+  const list = document.getElementById('publication-list');
+  const pinned = list.querySelector('.is-pinned');
+  if (!pinned) return;
+  const selected = document.getElementById('pub-selected');
+  const originalPosition = document.createComment('Position in All');
+  pinned.before(originalPosition);
+  function updateOrder() {
+    if (selected.checked) list.prepend(pinned);
+    else originalPosition.after(pinned);
+  }
+  selected.closest('.publication-filter').addEventListener('change', updateOrder);
+  window.addEventListener('pageshow', updateOrder);
+  updateOrder();
+})();
+</script>
