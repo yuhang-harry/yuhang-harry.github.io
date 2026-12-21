@@ -42,6 +42,8 @@ main:
 
   - title: "Liber-0: Emergent Zero-Shot Capabilities in Multi-Step Manipulation from 2.2 Million-Hour Human Experience"
     acronym: Liber-0
+    selected: true
+    pin_in_selected: true
     role: Research blog
     venue: "2026"
     authors: Liberai Team
