@@ -1,8 +1,49 @@
 main:
 
+  - title: "GWM-VLA: Geometry-Aware Latent World Modeling for Vision-Language-Action Learning"
+    acronym: GWM-VLA
+    role: Second author
+    selected: true
+    venue: ICLR 2027
+    summary: "GWM-VLA combines multiple camera views to predict what the wrist camera will see next. The world model and the robot policy share an action representation, so both visual predictions and demonstrated actions guide learning."
+    authors: Yanping Zhao, <strong>Hang Yu</strong>, Yiwei Wang, Chen Ye, Siyu Tian, Di Zhang, Qingjun Wang, Qian Chen, Xiying Chen, Junqiao Zhao, Chen Ye, Guang Chen
+    pdf: https://arxiv.org/pdf/2608.07619
+    pdf_label: Preprint
+    image: ./assets/img/gwm-vla.webp
+
+  - title: "Do You Need Proprioceptive States for Spatial Generalization in Visuomotor Policies?"
+    acronym: State-free Policies
+    role: Co-author
+    venue: ICLR 2027
+    summary: "When demonstrations cover only a few layouts, robots can learn to rely on familiar joint configurations. In our experiments, policies without proprioceptive inputs transferred better to new layouts when they predicted relative end-effector motions and could see the relevant workspace."
+    authors: Juntu Zhao*, Wenbo Lu*, Yufeng Liu, <strong>Hang Yu</strong>, Di Zhang, Yushen Liang, Tianluo Zhang, Yingdong Hu, Shenji Wan, Richard Wang, Junliang Guo‡, Dequan Wang†, Yang Gao†
+    pdf: https://arxiv.org/pdf/2509.18644
+    pdf_label: Earlier preprint
+    image: ./assets/img/state-free.webp
+
+  - title: "ACSAC: Adaptive Chunk Size Actor-Critic with Causal Transformer Q-Network"
+    acronym: ACSAC
+    role: Co-author
+    venue: ICLR 2027
+    summary: "How many actions should a robot execute before it replans? ACSAC uses a causal Transformer critic to score action sequences of different lengths and chooses the length with the highest expected return in the current state."
+    authors: Qian Chen, Junqiao Zhao, Hongtu Zhou, <strong>Hang Yu</strong>, Yanping Zhao, Chen Ye, Guang Chen
+    pdf: https://arxiv.org/pdf/2605.11009
+    image: ./assets/img/acsac.webp
+
+  - title: "Learning Geometrically-Grounded Amodal 3D Representations for View-Generalizable Robotic Manipulation"
+    acronym: GEM3D
+    role: Co-author
+    venue: ICLR 2027
+    summary: "GEM3D learns to reconstruct a 3D scene from a single RGB-D image, including regions hidden from the camera. It distills this geometric knowledge into a manipulation policy that can operate from unfamiliar viewpoints."
+    authors: Di Zhang*, Weicheng Duan*, Dasen Gu, Hongye Lu, Hai Zhang, <strong>Hang Yu</strong>, Guang Chen, Chuan Wen†, Junqiao Zhao†
+    pdf: https://arxiv.org/pdf/2601.22988
+    code: https://github.com/RichardDuan-shandong/GEM3D
+    image: ./assets/img/gem3d.webp
+
   - title: "Point What You Mean: Visually Grounded Instruction Policy"
     acronym: Point-VLA
     role: First author
+    selected: true
     venue: IROS 2026
     summary: "Language alone can leave manipulation targets ambiguous. Point-VLA combines a visual target cue with a language action, using a fixed reference image, multimodal co-training, and spatial augmentation."
     result: "92.5% mean success across six reported tasks, versus 32.4% for text-only instructions and 40.0% for interleaved prompting (up to two retries within 30 seconds)."
@@ -20,6 +61,7 @@ main:
   - title: "Learning Native Continuation for Action Chunking Flow Policies"
     acronym: Legato
     role: Core author
+    selected: true
     venue: RSS 2026
     summary: "Action chunks should continue smoothly without a training–inference mismatch. Legato couples scheduled initialization with a consistent velocity field to learn native continuation."
     result: "In the reported pouring comparison, completion time decreased from 95.07 to 75.73 seconds while task score increased from 9.34 to 9.72."
@@ -37,6 +79,7 @@ main:
   - title: "ASTRO: Adaptive Stitching via Dynamics-Guided Trajectory Rollouts"
     acronym: ASTRO
     role: First author
+    selected: true
     venue: RSS 2026 Workshop
     summary: "Fragmented offline trajectories leave useful experience disconnected. ASTRO combines temporal target selection, a diffusion action planner with frozen dynamics, and deviation feedback for self-correction during training and rollout."
     result: "In the reported state-based offline RL evaluation, IQL improved from 36.08 to 45.52 and FQL from 55.52 to 65.71."
@@ -53,6 +96,7 @@ main:
   - title: "Knowledge or Reasoning? A Close Look at How LLMs Think Across Domains"
     acronym: ReasoningEval
     role: Co-first author
+    selected: true
     venue: Preprint (2025)
     summary: "What improves when an LLM reasons better? Knowledge Index and Information Gain disentangle knowledge from reasoning, revealing different effects of supervised fine-tuning and reinforcement learning in the evaluated models."
     authors: Juncheng Wu*, Sheng Liu*, Haoqin Tu*, <strong>Hang Yu*</strong>, Xiaoke Huang, Cihang Xie, Yuyin Zhou†
@@ -82,6 +126,7 @@ main:
   - title: "How to Fine-tune the Model: Unified Model Shift and Model Bias Policy Optimization"
     acronym: USB-PO
     role: Core author
+    selected: true
     venue: NeurIPS 2023
     summary: "Better predictive models do not always produce better policies. USB-PO jointly accounts for model shift and model bias with an adaptive model-update objective, improving sample efficiency on six MuJoCo tasks."
     authors: Hai Zhang, <strong>Hang Yu</strong>, Junqiao Zhao†, Di Zhang, Chang Huang, Hongtu Zhou, Xiao Zhang, Chen Ye
