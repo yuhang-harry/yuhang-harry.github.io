@@ -2,11 +2,11 @@ main:
 
   - title: "GWM-VLA: Geometry-Aware Latent World Modeling for Vision-Language-Action Learning"
     acronym: GWM-VLA
-    role: Second author
+    role: Co-first author
     selected: true
     venue: ICLR 2027
     summary: "GWM-VLA combines multiple camera views to predict what the wrist camera will see next. The world model and the robot policy share an action representation, so both visual predictions and demonstrated actions guide learning."
-    authors: Yanping Zhao, <strong>Hang Yu</strong>, Yiwei Wang, Chen Ye, Siyu Tian, Di Zhang, Qingjun Wang, Qian Chen, Xiying Chen, Junqiao Zhao, Chen Ye, Guang Chen
+    authors: Yanping Zhao*, <strong>Hang Yu*</strong>, Yiwei Wang, Chen Ye, Siyu Tian, Di Zhang, Qingjun Wang, Qian Chen, Xiying Chen, Junqiao Zhao, Chen Ye, Guang Chen
     pdf: https://arxiv.org/pdf/2608.07619
     pdf_label: Preprint
     image: ./assets/img/gwm-vla.webp
