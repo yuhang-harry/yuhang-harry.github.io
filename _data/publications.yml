@@ -104,6 +104,17 @@ main:
     image: ./assets/img/astro.png
     notes:
 
+  - title: "Echo: Coupled Action and Task Status Signal Denoising for Vision Language Action Models"
+    acronym: Echo
+    role: Co-author
+    selected: false
+    venue: Preprint (2026)
+    summary: "Echo predicts two signals alongside each chunk of robot actions. One tells the robot when to stop. The other flags a failure, so the robot can correct a mistake while the task is still in progress."
+    authors: Yufeng Liu*, Bohao Fan*, Juntu Zhao, Xinyi Wang, <strong>Hang Yu</strong>, Wenzhuan Luo, Yingzhi Wang, Qinghai Li, Yingdong Hu, Junliang Guo, Richard Wang, Dequan Wang†, Yang Gao†, Cheng Ma‡
+    pdf: https://arxiv.org/pdf/2610.31569
+    code: https://github.com/lyfeng001/Echo-Sim
+    image: ./assets/img/echo.jpg
+
   - title: "Knowledge or Reasoning? A Close Look at How LLMs Think Across Domains"
     acronym: ReasoningEval
     role: Co-first author
