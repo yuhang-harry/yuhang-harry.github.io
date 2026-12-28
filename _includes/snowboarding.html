@@ -1,13 +1,63 @@
 <div class="snow-gallery">
 <style>
-  .snow-strip {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(4px, .65vw, 8px);
-    margin: 1.4rem 0 0;
+  /* One continuous turn, from upper left through the right apex to lower left. */
+  .snow-line {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(332px, 100vw - 738px, max(200px, (100vh - 499px) * 1.32));
+    aspect-ratio: 340 / 252;
+    margin-top: clamp(10px, 4vh - 15px, 28px);
   }
-  .snow-strip a { border-radius: 5px; overflow: hidden; cursor: zoom-in; }
-  .snow-strip a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .snow-line svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    pointer-events: none;
+    mask-image: linear-gradient(black 35%, transparent 46% 55%, black 64%);
+  }
+  .snow-line a {
+    position: absolute;
+    cursor: zoom-in;
+    mix-blend-mode: multiply;
+    filter: brightness(1.07) saturate(.92);
+    pointer-events: none;
+  }
+  .snow-line a:nth-of-type(1) {
+    left: 6%; top: 0; width: 43%; opacity: .62;
+    --fade: radial-gradient(ellipse 15% 23% at 38% 34%, black 62%, transparent),
+            radial-gradient(ellipse 46% 39% at 54% 57%, black 55%, transparent);
+  }
+  .snow-line a:nth-of-type(2) {
+    left: 48%; top: 24%; width: 50%; opacity: .78;
+    --fade: radial-gradient(ellipse 14% 22% at 37% 47%, black 64%, transparent),
+            radial-gradient(ellipse 45% 35% at 47% 64%, black 55%, transparent);
+  }
+  .snow-line a:nth-of-type(3) {
+    left: 1%; top: 52%; width: 63%; opacity: .94;
+    --fade: radial-gradient(ellipse 18% 30% at 23% 38%, black 62%, transparent),
+            radial-gradient(ellipse 50% 45% at 50% 54%, black 64%, transparent);
+  }
+  .snow-line img {
+    pointer-events: auto;
+    clip-path: ellipse(50% 45% at 50% 55%);
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
+  }
+  .snow-line a:nth-of-type(2) img { clip-path: ellipse(47% 38% at 48% 62%); }
+  .snow-line a:nth-of-type(3) img { clip-path: polygon(0 0, 38% 0, 100% 47%, 100% 100%, 0 100%); }
+  .snow-line a:focus-visible { outline: 2px solid var(--accent); border-radius: 50%; }
+  .snow-line a:is(:hover, :focus-visible) { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .snow-line a { transition: opacity .3s ease, transform .3s ease; }
+    .snow-line a:is(:hover, :focus-visible) { transform: scale(1.045); }
+  }
+  @media (max-width: 960px) {
+    .snow-line { width: min(271px, 88vw); margin-top: 12px; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .snow-line a { mix-blend-mode: normal; filter: none; }
+  }
   /* Three 953 × 540 photos with 12 px gutters share one image. */
   .snow-frame {
     display: block;
@@ -50,12 +100,24 @@
   .snow-controls button:hover { background: #ffffff20; }
   .snow-controls button:last-child { position: absolute; right: 4px; }
   .snow-controls span { min-width: 56px; text-align: center; }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .snow-strip img { transition: transform .25s ease; }
-    .snow-strip a:hover img { transform: scale(1.035); }
-  }
 </style>
-<div class="snow-strip" role="group" aria-label="Snowboarding sequence">
+<div class="snow-line" role="group" aria-label="Snowboarding sequence">
+<svg viewBox="0 0 340 252" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="carve" x1="0" y1="0" x2="1" y2="0">
+      <stop offset=".27" stop-color="#96c1df" stop-opacity="0"/>
+      <stop offset=".68" stop-color="#88b3d3"/>
+      <stop offset="1" stop-color="#cba6c7"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#carve)" opacity=".11" d="M22 36C339 64 331 194 16 233C372 203 373 40 22 36"/>
+  <g stroke="url(#carve)" stroke-linecap="round">
+    <path d="M22 36C339 64 331 194 16 233" stroke-width="1.4" opacity=".58"/>
+    <path d="M22 33C354 61 343 198 16 235" opacity=".42"/>
+    <path d="M22 27C380 46 377 208 16 241" opacity=".2"/>
+  </g>
+</svg>
+
   <a href="./assets/img/snowboarding.jpg" aria-haspopup="dialog"><img class="snow-frame" style="--frame:0%" src="./assets/img/snowboarding.jpg" alt="Leaning into a snowboard turn, one glove brushing the snow"></a>
   <a href="./assets/img/snowboarding.jpg" aria-haspopup="dialog"><img class="snow-frame" style="--frame:50%" src="./assets/img/snowboarding.jpg" alt="A plume of snow rises behind the board mid-turn"></a>
   <a href="./assets/img/snowboarding.jpg" aria-haspopup="dialog"><img class="snow-frame" style="--frame:100%" src="./assets/img/snowboarding.jpg" alt="Carving across the slope on the edge of the board"></a>
@@ -73,7 +135,7 @@
 (() => {
   const viewer = document.querySelector('.snow-viewer');
   if (!viewer.showModal) return;
-  const frames = document.querySelectorAll('.snow-strip a');
+  const frames = document.querySelectorAll('.snow-line a');
   const photo = viewer.querySelector('img');
   const counter = viewer.querySelector('span');
   const [previous, next, close] = viewer.querySelectorAll('button');
