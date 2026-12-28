@@ -10,6 +10,8 @@ I am a master's student in Computer Science and Technology at Tongji University,
 
 I will join the **School of Computing and Data Science, The University of Hong Kong, as a PhD student in Fall 2027**, advised by [Prof. Hongyang Li](https://lihongyang.info/).
 
+{% include_relative _includes/snowboarding.html %}
+
 ## Research Direction
 
 <div class="research-path" aria-label="Research progression">
