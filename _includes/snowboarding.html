@@ -1,0 +1,110 @@
+<div class="snow-gallery">
+<style>
+  .snow-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(4px, .65vw, 8px);
+    margin: 1.4rem 0 0;
+  }
+  .snow-strip a { border-radius: 5px; overflow: hidden; cursor: zoom-in; }
+  .snow-strip a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  /* Three 953 × 540 photos with 12 px gutters share one image. */
+  .snow-frame {
+    display: block;
+    width: 100%;
+    aspect-ratio: 953 / 540;
+    object-fit: cover;
+    object-position: center var(--frame);
+  }
+  .snow-viewer {
+    width: min(953px, 94vw, calc((100dvh - 88px) * 953 / 540));
+    max-width: none;
+    border: 0;
+    padding: 0;
+    border-radius: 8px;
+    color: #f7f7ff;
+    background: #1c202e;
+  }
+  .snow-viewer::backdrop { background: rgb(12 17 32 / 82%); }
+  html:has(.snow-viewer[open]) { overflow: hidden; }
+  .snow-viewer .snow-frame { touch-action: pan-y pinch-zoom; }
+  .snow-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+    font: 14px/1.4 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .snow-controls button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: inherit;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .snow-controls button:hover { background: #ffffff20; }
+  .snow-controls button:last-child { position: absolute; right: 4px; }
+  .snow-controls span { min-width: 56px; text-align: center; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .snow-strip img { transition: transform .25s ease; }
+    .snow-strip a:hover img { transform: scale(1.035); }
+  }
+</style>
+<div class="snow-strip" role="group" aria-label="Snowboarding sequence">
+  <a href="./assets/img/snowboarding.jpg" aria-haspopup="dialog"><img class="snow-frame" style="--frame:0%" src="./assets/img/snowboarding.jpg" alt="Leaning into a snowboard turn, one glove brushing the snow"></a>
+  <a href="./assets/img/snowboarding.jpg" aria-haspopup="dialog"><img class="snow-frame" style="--frame:50%" src="./assets/img/snowboarding.jpg" alt="A plume of snow rises behind the board mid-turn"></a>
+  <a href="./assets/img/snowboarding.jpg" aria-haspopup="dialog"><img class="snow-frame" style="--frame:100%" src="./assets/img/snowboarding.jpg" alt="Carving across the slope on the edge of the board"></a>
+</div>
+<dialog class="snow-viewer" aria-label="Snowboarding photos">
+  <img class="snow-frame" src="./assets/img/snowboarding.jpg" alt="" draggable="false">
+  <div class="snow-controls">
+    <button type="button" aria-label="Previous photo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <span aria-live="polite"></span>
+    <button type="button" aria-label="Next photo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <button type="button" aria-label="Close photos" autofocus><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+</dialog>
+<script>
+(() => {
+  const viewer = document.querySelector('.snow-viewer');
+  if (!viewer.showModal) return;
+  const frames = document.querySelectorAll('.snow-strip a');
+  const photo = viewer.querySelector('img');
+  const counter = viewer.querySelector('span');
+  const [previous, next, close] = viewer.querySelectorAll('button');
+  let index = 0;
+  function show(i) {
+    index = (i + frames.length) % frames.length;
+    const image = frames[index].querySelector('img');
+    photo.style.setProperty('--frame', image.style.getPropertyValue('--frame'));
+    photo.alt = image.alt;
+    counter.textContent = (index + 1) + ' / ' + frames.length;
+  }
+  frames.forEach((frame, i) => frame.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    show(i);
+    viewer.showModal();
+  }));
+  previous.onclick = () => show(index - 1);
+  next.onclick = () => show(index + 1);
+  close.onclick = () => viewer.close();
+  viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
+  viewer.onkeydown = event => {
+    if (event.key === 'ArrowLeft') show(index - 1);
+    if (event.key === 'ArrowRight') show(index + 1);
+  };
+  let startX;
+  photo.onpointerdown = event => { startX = event.clientX; };
+  photo.onpointerup = event => {
+    const dx = event.clientX - startX;
+    if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
+  };
+})();
+</script>
+</div>
